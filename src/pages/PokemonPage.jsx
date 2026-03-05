@@ -32,22 +32,28 @@ const PokemonPage = () => {
   }, [])
 
   return (
-    <div>
-      <button onClick={() => navigate("/allpokemons")}>go to pokemons page</button>
-      {loading && <p>Loading...</p>}
-      {error && <p>Error loading pokemon data. </p>}
+    <div className="pokemon-detail-container">
+      <button className="nav-button" onClick={() => navigate("/allpokemons")}>← Back</button>
+      {loading && <p className="loading">⏳ Loading Pokémon...</p>}
+      {error && <p className="error">❌ Error loading Pokémon data.</p>}
       {!error && pokemon &&
         <div>
-          <h1>Name: {pokemon.name}</h1>
-          <p>Height: {pokemon.height}</p>
-          <p>Weight: {pokemon.weight}</p>
-          <p>
-            Type:
-            {pokemon.types.map((typeInfo, index) => (
-            <span key={index}> {typeInfo.type.name}</span>
-          ))}
-          </p>
-          <img src={pokemon?.sprites?.other.home.front_default} alt="" />
+          <div className="pokemon-header">
+            <h1>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h1>
+          </div>
+          <img className="pokemon-image" src={pokemon?.sprites?.other.home.front_default} alt={pokemon.name} />
+          <div className="pokemon-info">
+            <p><strong>Height:</strong> {(pokemon.height / 10).toFixed(1)} m</p>
+            <p><strong>Weight:</strong> {(pokemon.weight / 10).toFixed(1)} kg</p>
+            <div className="pokemon-types-section">
+              <strong>Types:</strong>
+              <div className="pokemon-types">
+                {pokemon.types.map((typeInfo, index) => (
+                  <span key={index} className="type-badge">{typeInfo.type.name}</span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
 

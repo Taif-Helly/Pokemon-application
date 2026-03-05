@@ -24,14 +24,18 @@ fetchPokemons();
 
 }
   return (
-    <div>
-      <h1>All Pokemons</h1>
-      <select  onChange={(e)=> setSelectedPokemon(e.target.value)} name="" id="">
-        {pokemons.map((pokemon, index) => (
-          <option key={index} value={index+1}>{pokemon.name}</option>
-        ))}
-      </select>
-      <button onClick={()=> handleShowInfo()}>Show info</button>
+    <div className="pokemons-container">
+      <h1>All Pokémon</h1>
+      <div className="pokemon-controls">
+        <p>Select a Pokémon to view detailed information</p>
+        <select  onChange={(e)=> setSelectedPokemon(e.target.value)} name="pokemon-select" id="pokemon-select">
+          <option value="">-- Choose a Pokémon --</option>
+          {pokemons.map((pokemon, index) => (
+            <option key={index} value={index+1}>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</option>
+          ))}
+        </select>
+        <button className="nav-button" onClick={()=> handleShowInfo()}>View Details</button>
+      </div>
     </div>
   )
 }
