@@ -34,8 +34,8 @@ const PokemonPage = () => {
   return (
     <div className="pokemon-detail-container">
       <button className="nav-button" onClick={() => navigate("/allpokemons")}>← Back</button>
-      {loading && <p className="loading">⏳ Loading Pokémon...</p>}
-      {error && <p className="error">❌ Error loading Pokémon data.</p>}
+      {loading && <p className="loading"> Loading Pokémon...</p>}
+      {error && <p className="error"> Error loading Pokémon data.</p>}
       {!error && pokemon &&
         <div>
           <div className="pokemon-header">
